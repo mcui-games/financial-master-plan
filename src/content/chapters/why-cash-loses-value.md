@@ -42,7 +42,7 @@ Because cash has real jobs that nothing else does well:
 - **Money you need soon.** A down payment next year should not be in stocks.
 - **Calm.** Knowing you have a cushion makes it much easier to leave your investments alone during a crash.
 
-So the answer is not "no cash." It is **the right amount of cash, and the rest invested.** You will figure out your right amount in the chapter on safety.
+So the answer is not "no cash." It is **the right amount of cash, and the rest invested.** "Safety first" in Level 1 sets your right amount.
 
 ## Where your cash should live
 

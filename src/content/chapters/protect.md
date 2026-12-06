@@ -24,10 +24,10 @@ You need it **if someone depends on your income**: a spouse, kids, or a parent y
 - **Whole life** and other "permanent" policies mix insurance with investing. They are usually far more expensive and are often sold with high commissions. Most people do better with term life plus investing the difference.
 - A common rule of thumb is about 10 to 12 times your yearly income. Enough to pay off debts and replace your income while your kids grow up.
 
-## Liability and property
-
+:::deeper Home, car, and umbrella insurance
 - Keep good home or renters insurance, and car insurance.
 - As your net worth grows, consider an **umbrella policy**. It adds extra liability coverage, often $1 million, for a modest yearly cost.
+:::
 
 ## Beneficiaries: the 5-minute task
 

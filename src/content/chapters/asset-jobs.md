@@ -1,8 +1,8 @@
-## Think in jobs, not tickers
+## Why these and not others
 
-There are thousands of things you can invest in. You only need a few. The trick is to stop asking "what will go up?" and start asking **"what job does this do for me?"**
+You met the three jobs in "Your mix." This chapter explains each building block: what it is, why it earns a spot, and what can go wrong. Open the "go deeper" boxes if you want the debates around each one.
 
-This plan uses three jobs:
+The three jobs again:
 
 - **Grow:** build wealth over decades.
 - **Hedge:** hold value when inflation or money printing hurts other assets.
@@ -35,7 +35,11 @@ Bitcoin is a digital asset with a fixed supply. Only 21 million will ever exist.
 
 So the plan holds **5% at most**, less as you get older. If it soars, it helps a lot. If it goes to zero, the other 95% carries you. You can also turn it off in the mix builder. The plan works fine without it.
 
-**Honest note:** most mainstream advisors would not include Bitcoin at all. This plan does, in a small dose, by choice.
+:::deeper Most advisors skip Bitcoin. Why include it?
+Most mainstream advisors would not include Bitcoin at all. This plan does, in a small dose, by choice.
+
+The thinking: it has a fixed supply and a growing base of large holders, so it may act as "digital gold" over time. It may also fail. A 5% cap means either outcome is survivable. If you disagree, turn it off. Nothing else in the plan changes.
+:::
 
 ## Hedge: gold
 
@@ -45,7 +49,11 @@ Gold tends to hold up when people lose trust in money: high inflation, heavy mon
 
 But gold can also go nowhere for a decade or more. It is insurance, not an engine. The plan holds **10%**.
 
-**Honest note:** many advisors hold little or no gold. This plan holds some as a hedge against the very inflation that the first chapter warned about.
+:::deeper Most advisors hold little gold. Why 10%?
+Many advisors hold little or no gold. This plan holds some as a hedge against inflation, the slow loss covered in "Why cash loses value."
+
+Gold has no earnings, so it won't keep up with stocks over long periods. Its value shows up in the years when stocks and bonds both struggle, like 2022. Ten percent is enough to matter in those years without slowing the plan much in normal ones.
+:::
 
 ## Hedge: real estate (REITs)
 
@@ -53,7 +61,7 @@ A [[REIT|reit]] is a company that owns buildings: apartments, warehouses, office
 
 You won't buy property. You'll buy one fund that owns REITs around the world. The plan holds a small **5%** tilt.
 
-**Honest note:** a total stock market fund already owns some REITs. This is a small extra tilt toward real assets, not a must-have.
+A total stock market fund already owns some REITs. This is a small extra tilt toward real assets, not a must-have.
 
 ## Protect: bonds
 
@@ -61,7 +69,9 @@ A [[bond]] is a loan. You lend money to the government or a company. They pay yo
 
 Bonds move much less than stocks. In most stock crashes they hold steady or even rise. Their job is to cushion the ride, give you something to sell when stocks are down, and fund retirement.
 
-**About 2022:** that year, bonds fell about 13%. It surprised many people. When [[interest rates|interest-rate]] jump fast, existing bonds lose value. Two things to know. First, a total bond fund holds bonds of many lengths, so it recovers as old bonds are replaced by new ones paying higher rates. Second, after 2022, bonds pay much more interest than they did in 2021. Bonds are not risk-free. They are low-risk.
+:::deeper Bonds fell 13% in 2022. Are they still safe?
+That year, bonds fell about 13%. It surprised many people. When [[interest rates|interest-rate]] jump fast, existing bonds lose value. Two things to know. First, a total bond fund holds bonds of many lengths, so it recovers as old bonds are replaced by new ones paying higher rates. Second, after 2022, bonds pay much more interest than they did in 2021. Bonds are not risk-free. They are low-risk.
+:::
 
 The plan's bond share depends on your life stage, from 15% while building to about a third in retirement.
 
@@ -77,10 +87,11 @@ Because they don't all fall at once. In 2008, stocks crashed while bonds and gol
 
 This is called [[diversification]]. It is the closest thing to a free lunch in investing.
 
-## How this compares to the classic approach
+:::deeper How this compares to the classic three-fund portfolio
 
 The most common simple plan is the **three-fund portfolio**: US stocks, international stocks, and bonds. That's it. It is a great plan, and millions of people use it.
 
 This plan adds gold, REITs, and a little Bitcoin. The idea is to be better protected against inflation and money printing, which the classic plan does not handle as well. The tradeoff is more moving parts and two assets (gold and Bitcoin) that don't produce income.
 
 Both are reasonable. In the mix builder, you can switch to the classic version and compare.
+:::

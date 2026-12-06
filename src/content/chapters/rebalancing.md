@@ -31,7 +31,7 @@ Don't rebalance every time something moves. Small drifts don't matter, and frequ
 
 ## Try it
 
-Enter what you hold today. The tool compares it to your target mix and shows what to buy or sell. Or switch to "new money only" to see how to steer your next deposit.
+Add up each fund across all your accounts first. Enter the totals for what you hold today. The tool compares it to your target mix and shows what to buy or sell. Or switch to "new money only" to see how to steer your next deposit.
 
 {{tool:rebalance}}
 
@@ -40,3 +40,7 @@ Enter what you hold today. The tool compares it to your target mix and shows wha
 - **Rebalance your total,** not each account separately. Your 401(k) can be all stocks and bonds as long as your IRA covers the rest.
 - **Round to make it easy.** Getting within a percent or two is plenty.
 - **Write down what you did.** A line in a note: date, what you sold, what you bought. Next year you'll thank yourself.
+
+## Want to do a bit more?
+
+Once a year is plenty for most people. If you enjoy this and want to buy more when markets fall, Level 3 has an optional upgrade: check more often, act only on big moves, and keep a small reserve for crashes. See "Dry powder."

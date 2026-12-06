@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { CHAPTERS, PARTS, PATHS, chapterById } from '../content/chapters.js'
+import { CHAPTERS, PARTS, PART_INFO, PATHS, chapterById } from '../content/chapters.js'
 import { Markdown } from '../components/Markdown.jsx'
 import { Quiz } from '../components/Quiz.jsx'
 import { href } from '../lib/router.js'
@@ -9,11 +9,13 @@ export function Learn() {
   const { state } = usePlan()
   const readCount = CHAPTERS.filter((c) => state.read[c.id]).length
   const path = state.path ? PATHS[state.path] : null
+  const level1Minutes = CHAPTERS.filter((c) => c.part === PARTS[0]).reduce((t, c) => t + c.minutes, 0)
   return (
     <div className="wrap page">
       <h1>Learn</h1>
       <p className="lead">
-        {CHAPTERS.length} chapters, about {Math.round(CHAPTERS.reduce((t, c) => t + c.minutes, 0) / 60)} hours of reading in total. Read in order, or follow your path.
+        {CHAPTERS.length} short chapters in three levels. Level 1 is a complete plan and takes about{' '}
+        {Math.round(level1Minutes / 5) * 5} minutes. Everything after that is there when you want it.
       </p>
       <div className="progress" aria-label={`${readCount} of ${CHAPTERS.length} chapters read`}>
         <span style={{ width: `${(readCount / CHAPTERS.length) * 100}%` }}></span>
@@ -24,6 +26,7 @@ export function Learn() {
       {PARTS.map((part) => (
         <section key={part} className="part">
           <h2>{part}</h2>
+          {PART_INFO[part] && <p className="muted level-intro">{PART_INFO[part]}</p>}
           <ol className="chapter-list">
             {CHAPTERS.filter((c) => c.part === part).map((c) => (
               <li key={c.id} className={state.read[c.id] ? 'read' : ''}>
@@ -70,20 +73,25 @@ export function Chapter({ id }) {
     <div className="wrap chapter-layout page">
       <aside className="chapter-side" aria-label="Chapters">
         <a href={href('learn')} className="small">All chapters</a>
-        <ol>
-          {CHAPTERS.map((x) => (
-            <li key={x.id} className={`${x.id === id ? 'here' : ''} ${state.read[x.id] ? 'read' : ''}`}>
-              <a href={href(`learn/${x.id}`)} aria-current={x.id === id ? 'page' : undefined}>
-                <span className="side-n">{state.read[x.id] ? '✓' : x.n}</span>
-                {x.title}
-              </a>
-            </li>
-          ))}
-        </ol>
+        {PARTS.map((part) => (
+          <div key={part}>
+            <p className="side-level">{part.split(':')[0]}</p>
+            <ol>
+              {CHAPTERS.filter((x) => x.part === part).map((x) => (
+                <li key={x.id} className={`${x.id === id ? 'here' : ''} ${state.read[x.id] ? 'read' : ''}`}>
+                  <a href={href(`learn/${x.id}`)} aria-current={x.id === id ? 'page' : undefined}>
+                    <span className="side-n">{state.read[x.id] ? '✓' : x.n}</span>
+                    {x.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
       </aside>
       <article className="chapter">
         <p className="kicker">
-          {c.part} · Chapter {c.n} · {c.minutes} min read
+          {c.part.split(':')[0]} · Chapter {c.n} · {c.minutes} min read{c.extra ? ` · +${c.extra} min optional` : ''}
         </p>
         <h1>{c.title}</h1>
         <div className="short">

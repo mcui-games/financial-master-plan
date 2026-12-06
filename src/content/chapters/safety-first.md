@@ -18,25 +18,20 @@ Debt has an interest rate, called the [[APR|apr]]. Paying off debt is like earni
 - **About 4% to 8%:** a judgment call. Many people split extra money between paying it down and investing.
 - **Below about 4%:** pay it on schedule. Investing likely does better over time. Many older mortgages and some student loans fall here.
 
+:::deeper Several debts? Which to pay first
 Two ways to attack several debts:
 
 - **Avalanche:** pay extra on the highest interest rate first. Saves the most money.
 - **Snowball:** pay extra on the smallest balance first. Quick wins keep you going.
 
 Both work. The best one is the one you finish.
+:::
 
 ## Step 3: a full emergency fund
 
 Once the expensive debt is gone, grow your cushion to **3 to 6 months of must-pay costs**. Use your fixed costs plus basic food and gas, not your full spending. In a real emergency, you would cut the extras.
 
-How many months? Lean toward more if:
-
-- you are the only income in your household
-- your income changes month to month, or you work on commission
-- your job is in an industry with frequent layoffs
-- you have kids, a house, or health issues
-
-Try it below.
+Not sure between 3 and 6 months? Lean toward 6 if your household has one income, your pay changes month to month, or layoffs are common in your field. Try it below.
 
 {{tool:emergency}}
 

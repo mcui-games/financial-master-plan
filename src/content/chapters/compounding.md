@@ -34,6 +34,6 @@ No one knows what the next 30 years will bring. The point is not the exact numbe
 
 - **Start now, even small.** At 7% a year, waiting 10 years cuts what the same monthly amount grows into by about half.
 - **Don't interrupt it.** Pulling money out to "wait for a better time" resets the snowball.
-- **Fees and taxes slow it down.** Small yearly costs compound too, in the wrong direction. You will see how to keep them low in later chapters.
+- **Fees and taxes slow it down.** Small yearly costs compound too, in the wrong direction. "Buying" shows how to keep them low.
 
 If you are older and feel like you missed the boat, you did not. Compounding works over any stretch of 10 or more years. A 50-year-old may still have 30 or more years of investing ahead, because the money keeps working through retirement.

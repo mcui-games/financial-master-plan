@@ -9,6 +9,8 @@ export const GLOSSARY = {
   compounding: { term: 'Compounding', def: 'When your gains start earning gains of their own. It makes growth speed up over time.' },
   dca: { term: 'Dollar cost averaging', def: 'Investing a set amount on a set schedule, no matter the price. You end up buying more shares when prices are low.' },
   diversification: { term: 'Diversification', def: 'Spreading money across many investments that do not all move together, so one bad one cannot sink you.' },
+  drawdown: { term: 'Drawdown', def: 'How far something has fallen from its highest price. A fund that peaked at $300 and now trades at $240 is in a 20% drawdown.' },
+  'dry-powder': { term: 'Dry powder', def: 'Cash kept ready to invest when prices fall. In this plan it is optional, small, and spent by fixed rules.' },
   dividend: { term: 'Dividend', def: 'A share of a company\'s profits paid to its owners, usually every quarter.' },
   'employer-match': { term: 'Employer match', def: 'Money your employer adds to your 401(k) when you contribute. For example, 100% of what you put in, up to 4% of your pay. Free money.' },
   etf: { term: 'ETF', def: 'Exchange-traded fund. A fund that holds many investments and trades like a stock. Many are low-cost index funds.' },

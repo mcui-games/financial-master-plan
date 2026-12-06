@@ -2,7 +2,7 @@
 
 Taxes are one of the biggest costs in investing. Usually bigger than fees. You can't avoid them, but a few simple habits can keep a lot more money working for you.
 
-You don't need to become a tax expert. You need five ideas.
+You don't need to become a tax expert. You need four ideas, plus a fifth if you have a taxable account.
 
 ## 1. Tax brackets: only the top slice
 
@@ -37,9 +37,9 @@ This is called asset location. When you have both retirement and taxable account
 - **Stock index funds** are fairly tax-efficient. They are fine in a taxable account.
 - **The things you expect to grow the most** do great in a Roth, where growth is never taxed.
 
-This is a "nice to have." If it makes things complicated, skip it. Getting the mix right matters far more.
+This is a "nice to have." If it makes things complicated, skip it. Getting the mix right matters far more. "One mix across all your accounts" in Level 1 shows a simple version.
 
-## 5. Turning losses into a tax break
+:::deeper 5. Turning losses into a tax break
 
 If something in a taxable account is worth less than you paid, you can sell it and use the loss to cut your taxes. This is called [[tax-loss harvesting]].
 
@@ -50,6 +50,7 @@ If something in a taxable account is worth less than you paid, you can sell it a
 Then buy something **similar but not identical**, so your mix stays the same. For example, sell one total stock market fund and buy another company's version.
 
 **Watch the [[wash sale]] rule.** Don't buy the same or a nearly identical investment within 30 days before or after the sale. That applies to **any** account, including your IRA or your spouse's. If you do, you lose the tax break.
+:::
 
 ## A few last notes
 

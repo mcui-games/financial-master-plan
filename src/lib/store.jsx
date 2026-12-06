@@ -13,6 +13,7 @@ export const DEFAULT_STATE = {
   paycheck: { amount: 500 },
   balances: Object.fromEntries(ASSET_ORDER.map((k) => [k, 0])),
   newMoney: 0,
+  dryPowder: { reserve: 0, spent: 0, high: 0, price: 0 },
   done: {},
   checklist: {},
   read: {},
@@ -43,6 +44,7 @@ export function sanitize(raw) {
   s.paycheck.amount = clampNum(raw.paycheck?.amount, 0, 1e8, s.paycheck.amount)
   for (const k of ASSET_ORDER) s.balances[k] = clampNum(raw.balances?.[k], 0, 1e11, 0)
   s.newMoney = clampNum(raw.newMoney, 0, 1e10, 0)
+  for (const k of ['reserve', 'spent', 'high', 'price']) s.dryPowder[k] = clampNum(raw.dryPowder?.[k], 0, 1e10, 0)
   for (const group of ['done', 'checklist', 'read']) {
     const src = raw[group]
     if (src && typeof src === 'object')

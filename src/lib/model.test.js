@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   BASE_MIX, blendedReturn, crashLoss, crashById, currentStep, fiNumber, mixFor, project,
   rebalancePlan, splitNewMoney, stageFor, sumMix,
+  bandFor, dropFromHigh, dryPowderPlan, reserveCost, reserveTarget,
 } from './model.js'
 import { ASSET_ORDER } from '../config.js'
 
@@ -130,5 +131,36 @@ describe('currentStep', () => {
   it('returns the first unchecked step', () => {
     expect(currentStep({}).id).toBe('budget')
     expect(currentStep({ budget: true, starter: true }).id).toBe('match')
+  })
+})
+
+describe('dry powder', () => {
+  it('bands are 20% of big targets and half of small ones', () => {
+    const [lo, hi] = bandFor(46)
+    expect(lo).toBeCloseTo(36.8)
+    expect(hi).toBeCloseTo(55.2)
+    expect(bandFor(10)).toEqual([8, 12])
+    expect(bandFor(5)).toEqual([2.5, 7.5])
+    expect(bandFor(0)).toEqual([0, 0])
+  })
+  it('measures the drop from the high', () => {
+    expect(dropFromHigh(300, 240)).toBeCloseTo(20)
+    expect(dropFromHigh(300, 320)).toBe(0)
+    expect(dropFromHigh(0, 100)).toBe(0)
+  })
+  it('spends the reserve in thirds at 15, 25 and 35 percent', () => {
+    expect(dryPowderPlan({ reserve: 3000, spent: 0, drop: 10 }).now).toBe(0)
+    expect(dryPowderPlan({ reserve: 3000, spent: 0, drop: 15 }).now).toBeCloseTo(1000)
+    expect(dryPowderPlan({ reserve: 2000, spent: 1000, drop: 20 }).now).toBeCloseTo(0)
+    expect(dryPowderPlan({ reserve: 2000, spent: 1000, drop: 26 }).now).toBeCloseTo(1000)
+    expect(dryPowderPlan({ reserve: 3000, spent: 0, drop: 40 }).now).toBeCloseTo(3000)
+    expect(dryPowderPlan({ reserve: 3000, spent: 0, drop: 40 }).nextStep).toBe(null)
+  })
+  it('never spends more than is left', () => {
+    expect(dryPowderPlan({ reserve: 500, spent: 0, drop: 40 }).now).toBe(500)
+  })
+  it('sizes the reserve and its cost', () => {
+    expect(reserveTarget(100000)).toBe(5000)
+    expect(reserveCost({ us: 5, intl: 5, cash: 0.5 })).toBeCloseTo(0.225)
   })
 })

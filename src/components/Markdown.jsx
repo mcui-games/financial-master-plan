@@ -3,6 +3,7 @@ import { LIMITS, LIMITS_YEAR } from '../config.js'
 import { GLOSSARY, slug } from '../content/glossary.js'
 import { usd } from '../lib/format.js'
 import { toolById } from '../tools/index.js'
+import { splitDeeper } from '../lib/text.js'
 
 marked.setOptions({ gfm: true })
 
@@ -26,15 +27,16 @@ export function splitTools(text) {
   return text.split(/^\{\{tool:([a-z-]+)\}\}\s*$/m)
 }
 
-export function Markdown({ text }) {
-  const parts = splitTools(fillValues(text))
+function Body({ text, prefix }) {
+  const parts = splitTools(text)
   return parts.map((part, i) => {
+    const key = `${prefix}-${i}`
     if (i % 2 === 1) {
       const tool = toolById(part)
       if (!tool) return null
       const C = tool.Component
       return (
-        <section key={i} className="tool-card inline" aria-label={tool.title}>
+        <section key={key} className="tool-card inline" aria-label={tool.title}>
           <header className="tool-head">
             <span className="tool-kicker">Try it</span>
             <h3>{tool.title}</h3>
@@ -43,6 +45,25 @@ export function Markdown({ text }) {
         </section>
       )
     }
-    return <div key={i} className="prose" dangerouslySetInnerHTML={{ __html: marked.parse(linkTerms(part)) }} />
+    if (!part.trim()) return null
+    return <div key={key} className="prose" dangerouslySetInnerHTML={{ __html: marked.parse(linkTerms(part)) }} />
   })
+}
+
+export function Markdown({ text }) {
+  return splitDeeper(fillValues(text)).map((s, i) =>
+    s.type === 'deeper' ? (
+      <details key={i} className="deeper">
+        <summary>
+          <span className="deeper-tag">Go deeper</span>
+          <span className="deeper-title">{s.title}</span>
+        </summary>
+        <div className="deeper-body">
+          <Body text={s.body} prefix={`d${i}`} />
+        </div>
+      </details>
+    ) : (
+      <Body key={i} text={s.body} prefix={`m${i}`} />
+    ),
+  )
 }
