@@ -1,5 +1,5 @@
 // The plan's math. Pure functions only, so they are easy to test.
-import { ASSET_ORDER, CRASHES, RANGE_SPREAD, REAL_RETURN, SAFE_WITHDRAWAL } from '../config.js'
+import { ASSET_ORDER, CRASHES, DRY_POWDER, RANGE_SPREAD, REAL_RETURN, SAFE_WITHDRAWAL } from '../config.js'
 
 // ---------- Life stage ----------
 
@@ -226,4 +226,43 @@ export const NEXT_DOLLAR_STEPS = [
 
 export function currentStep(done = {}) {
   return NEXT_DOLLAR_STEPS.find((s) => !done[s.id]) || null
+}
+
+// ---------- Dry powder (Level 3) ----------
+
+// The band a slice can move within before you act, checked every two weeks.
+export function bandFor(targetPct) {
+  if (targetPct <= 0) return [0, 0]
+  const width = targetPct <= DRY_POWDER.smallSlice ? targetPct / 2 : (targetPct * DRY_POWDER.bandPct) / 100
+  return [Math.max(0, targetPct - width), targetPct + width]
+}
+
+// Percent below the high. 300 high and 240 today is a 20% drop.
+export function dropFromHigh(high, price) {
+  if (!(high > 0) || !(price >= 0)) return 0
+  return Math.max(0, ((high - price) / high) * 100)
+}
+
+/**
+ * How much of the reserve to spend now.
+ * reserve: cash still in the reserve. spent: already spent during this drop. drop: percent below the high.
+ */
+export function dryPowderPlan({ reserve = 0, spent = 0, drop = 0 }) {
+  const full = reserve + spent
+  let step = 0
+  for (const s of DRY_POWDER.ladder) if (drop >= s.drop) step++
+  const targetSpent = step === 0 ? 0 : full * DRY_POWDER.ladder[step - 1].spent
+  const now = Math.min(reserve, Math.max(0, targetSpent - spent))
+  const nextStep = DRY_POWDER.ladder[step] || null
+  return { full, step, targetSpent, now, nextStep }
+}
+
+export function reserveTarget(totalInvested) {
+  return (totalInvested * DRY_POWDER.capPct) / 100
+}
+
+// Expected yearly cost of holding the full reserve in cash instead of stocks, as a percent of the portfolio.
+export function reserveCost(returns) {
+  const stocks = returns.us * US_SHARE_OF_STOCKS + returns.intl * (1 - US_SHARE_OF_STOCKS)
+  return (DRY_POWDER.capPct * (stocks - returns.cash)) / 100
 }

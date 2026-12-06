@@ -44,9 +44,10 @@ Your **savings rate** is the share of take-home pay you keep. It is the single m
 
 Note: money already going into your 401(k) through payroll counts as savings too. Add it in when you think about your rate.
 
-## Tips that actually work
+:::deeper Tips that actually work
 
 - **Pay yourself first.** Set savings to move automatically on payday, before you can spend it.
 - **Check once a month.** Ten minutes with your statements beats a complicated app you stop using.
 - **Raise savings when pay goes up.** When you get a raise, save half of it. You won't miss money you never got used to.
 - **Use separate accounts.** One for bills, one for spending, one for savings. It makes the numbers obvious.
+:::

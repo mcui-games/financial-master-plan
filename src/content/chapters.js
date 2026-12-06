@@ -1,17 +1,18 @@
 // Chapter list, short versions, and "check yourself" questions.
 // The chapter text itself lives in ./chapters/<id>.md
 
+import { readingTime } from '../lib/text.js'
+
 const bodies = import.meta.glob('./chapters/*.md', { query: '?raw', import: 'default', eager: true })
 
 const META = [
   {
     id: 'start-here',
     title: 'Start here',
-    part: 'Foundations',
-    minutes: 4,
+    part: 'Level 1: Set it up',
     short: [
       'This site gives you one simple plan you can follow for life.',
-      'Buy a little every payday. Tidy up once a year. Change the mix as you get older.',
+      'Level 1 gets you set up. Level 2 explains why it works. Level 3 is optional.',
       'It is for learning, not personal advice. You make the final calls.',
     ],
     quiz: [
@@ -24,54 +25,9 @@ const META = [
     ],
   },
   {
-    id: 'why-cash-loses-value',
-    title: 'Why cash loses value',
-    part: 'Foundations',
-    minutes: 5,
-    short: [
-      'Prices rise a little every year. That is inflation.',
-      'Cash that just sits there buys less and less over time.',
-      'Keep cash for emergencies and near-term needs. Invest the rest.',
-    ],
-    quiz: [
-      {
-        q: 'Prices rise 3% a year for 20 years. What happens to $10,000 kept in a drawer?',
-        options: ['It buys about the same', 'It buys a lot less, a bit more than half as much', 'It grows to about $18,000'],
-        answer: 1,
-        why: 'The bills stay the same, but each one buys less. At 3% a year, $10,000 buys what about $5,500 buys today.',
-      },
-      {
-        q: 'So should you hold zero cash?',
-        options: ['Yes, invest every dollar', 'No, cash has real jobs: emergencies and money you need soon'],
-        answer: 1,
-        why: 'Cash is a tool. It is bad at growing, but great at being there when you need it.',
-      },
-    ],
-  },
-  {
-    id: 'compounding',
-    title: 'The power of compounding',
-    part: 'Foundations',
-    minutes: 5,
-    short: [
-      'Compounding means your gains start earning gains of their own.',
-      'Time matters more than the amount. Starting early is the biggest edge you have.',
-      'Small, steady amounts add up to large sums over decades.',
-    ],
-    quiz: [
-      {
-        q: 'Who likely ends up with more at 65?',
-        options: ['Ana: $300 a month from age 25 to 35, then stops', 'Ben: $300 a month from age 35 to 65'],
-        answer: 0,
-        why: 'At a 7% yearly return, Ana ends up with about $420,000 and Ben with about $365,000. Ana put in $36,000. Ben put in $108,000. Ana had more time.',
-      },
-    ],
-  },
-  {
     id: 'know-your-numbers',
     title: 'Know your numbers',
-    part: 'Getting ready',
-    minutes: 6,
+    part: 'Level 1: Set it up',
     short: [
       'You need three numbers: what comes in, what must go out, and what you choose to spend.',
       'Your savings rate is the share of take-home pay you keep.',
@@ -89,8 +45,7 @@ const META = [
   {
     id: 'safety-first',
     title: 'Safety first: emergency fund and debt',
-    part: 'Getting ready',
-    minutes: 8,
+    part: 'Level 1: Set it up',
     short: [
       'Build a small cushion first, then clear expensive debt, then a full emergency fund.',
       'Keep 3 to 6 months of must-pay costs in a high-yield savings account.',
@@ -114,8 +69,7 @@ const META = [
   {
     id: 'order-of-money',
     title: 'The order for every dollar',
-    part: 'Getting ready',
-    minutes: 10,
+    part: 'Level 1: Set it up',
     short: [
       'Different accounts get different tax breaks. The order you fill them matters.',
       'Free money first (the employer match), then expensive debt, then tax-advantaged accounts.',
@@ -137,38 +91,13 @@ const META = [
     ],
   },
   {
-    id: 'asset-jobs',
-    title: 'Every asset has a job',
-    part: 'The plan',
-    minutes: 12,
-    short: [
-      'Grow: stocks and a small slice of Bitcoin. They build wealth over decades.',
-      'Hedge: gold and real estate. They help when inflation or money printing hurts other assets.',
-      'Protect: bonds and cash. They keep you steady and pay the bills in retirement.',
-    ],
-    quiz: [
-      {
-        q: 'Which asset is the main engine of long-term growth in this plan?',
-        options: ['Gold', 'Stocks', 'Bonds'],
-        answer: 1,
-        why: 'Stocks are pieces of real businesses that grow their profits. Over long periods they have grown the most.',
-      },
-      {
-        q: 'Why does the plan cap Bitcoin at a small slice?',
-        options: ['It can drop 75% or more, and a small slice keeps that survivable', 'It never goes up'],
-        answer: 0,
-        why: 'Bitcoin has big upside and big crashes. A small slice lets you take part without risking the whole plan.',
-      },
-    ],
-  },
-  {
     id: 'your-mix',
     title: 'Your mix: one dial',
-    part: 'The plan',
-    minutes: 8,
+    part: 'Level 1: Set it up',
     short: [
-      'Your life stage sets your mix. The closer to retirement, the more you hold in bonds and cash.',
-      'The hedge slice (gold and REITs) stays about the same at every stage.',
+      'Every fund has one of three jobs: Grow, Hedge, or Protect.',
+      'Your life stage sets the mix. The closer to retirement, the more you hold in bonds and cash.',
+      'Just starting, with under about $20,000? Begin with the simpler classic mix and add the rest later.',
       'Money you need within 5 years does not belong in the mix. Keep it in cash.',
     ],
     quiz: [
@@ -183,8 +112,7 @@ const META = [
   {
     id: 'buying',
     title: 'Buying: a little every payday',
-    part: 'The plan',
-    minutes: 8,
+    part: 'Level 1: Set it up',
     short: [
       'Invest a set amount on a set schedule. This is called dollar cost averaging.',
       'Automate it so it happens without you.',
@@ -206,10 +134,27 @@ const META = [
     ],
   },
   {
+    id: 'one-portfolio',
+    title: 'One mix across all your accounts',
+    part: 'Level 1: Set it up',
+    short: [
+      'Your mix is for all your money together, not for each account.',
+      'Hold stocks and bonds where the menu is short, like a 401(k). Put the rest in your IRA.',
+      'Write down which fund lives where. Then each payday is the same every time.',
+    ],
+    quiz: [
+      {
+        q: 'Your 401(k) has no gold fund. How do you hold your 10% gold?',
+        options: ['Skip gold until your job offers it', 'Hold it in your IRA, sized to 10% of all your money', 'Put 10% gold in every account'],
+        answer: 1,
+        why: 'The mix is for your total. One account can carry a slice for all the others.',
+      },
+    ],
+  },
+  {
     id: 'rebalancing',
     title: 'Rebalancing: once a year',
-    part: 'The plan',
-    minutes: 7,
+    part: 'Level 1: Set it up',
     short: [
       'Over time some assets grow faster and your mix drifts.',
       'Once a year, or when a slice drifts too far, bring it back to target.',
@@ -225,10 +170,27 @@ const META = [
     ],
   },
   {
+    id: 'do-it',
+    title: 'Do it: step-by-step',
+    part: 'Level 1: Set it up',
+    short: [
+      'Reading changes nothing. Setting up the accounts does.',
+      'Most of the setup takes one afternoon.',
+      'After that, the plan runs on about one hour a year.',
+    ],
+    quiz: [
+      {
+        q: 'You moved money into your new Roth IRA. Are you invested?',
+        options: ['Yes, automatically', 'Not until you buy funds with that cash'],
+        answer: 1,
+        why: 'This trips up many beginners. Money in an account can sit as cash for years unless you buy something.',
+      },
+    ],
+  },
+  {
     id: 'crashes',
     title: 'When markets crash',
-    part: 'The plan',
-    minutes: 8,
+    part: 'Level 2: Understand it',
     short: [
       'Crashes are normal. Stocks fall 20% or more every several years.',
       'The plan already expects them. Your bonds, cash, and gold are there for this.',
@@ -244,10 +206,75 @@ const META = [
     ],
   },
   {
+    id: 'asset-jobs',
+    title: 'Why each asset is in the mix',
+    part: 'Level 2: Understand it',
+    short: [
+      'Grow: stocks and a small slice of Bitcoin. They build wealth over decades.',
+      'Hedge: gold and real estate. They help when inflation or money printing hurts other assets.',
+      'Protect: bonds and cash. They keep you steady and pay the bills in retirement.',
+    ],
+    quiz: [
+      {
+        q: 'Which asset is the main engine of long-term growth in this plan?',
+        options: ['Gold', 'Stocks', 'Bonds'],
+        answer: 1,
+        why: 'Stocks are pieces of real businesses that grow their profits. Over long periods they have grown the most.',
+      },
+      {
+        q: 'Why does the plan cap Bitcoin at a small slice?',
+        options: ['It can drop 75% or more, and a small slice keeps that survivable', 'It never goes up'],
+        answer: 0,
+        why: 'Bitcoin has big upside and big crashes. A small slice lets you take part without risking the whole plan.',
+      },
+    ],
+  },
+  {
+    id: 'why-cash-loses-value',
+    title: 'Why cash loses value',
+    part: 'Level 2: Understand it',
+    short: [
+      'Prices rise a little every year. That is inflation.',
+      'Cash that just sits there buys less and less over time.',
+      'Keep cash for emergencies and near-term needs. Invest the rest.',
+    ],
+    quiz: [
+      {
+        q: 'Prices rise 3% a year for 20 years. What happens to $10,000 kept in a drawer?',
+        options: ['It buys about the same', 'It buys a lot less, a bit more than half as much', 'It grows to about $18,000'],
+        answer: 1,
+        why: 'The bills stay the same, but each one buys less. At 3% a year, $10,000 buys what about $5,500 buys today.',
+      },
+      {
+        q: 'So should you hold zero cash?',
+        options: ['Yes, invest every dollar', 'No, cash has real jobs: emergencies and money you need soon'],
+        answer: 1,
+        why: 'Cash is a tool. It is bad at growing, but great at being there when you need it.',
+      },
+    ],
+  },
+  {
+    id: 'compounding',
+    title: 'The power of compounding',
+    part: 'Level 2: Understand it',
+    short: [
+      'Compounding means your gains start earning gains of their own.',
+      'Time matters more than the amount. Starting early is the biggest edge you have.',
+      'Small, steady amounts add up to large sums over decades.',
+    ],
+    quiz: [
+      {
+        q: 'Who likely ends up with more at 65?',
+        options: ['Ana: $300 a month from age 25 to 35, then stops', 'Ben: $300 a month from age 35 to 65'],
+        answer: 0,
+        why: 'At a 7% yearly return, Ana ends up with about $420,000 and Ben with about $365,000. Ana put in $36,000. Ben put in $108,000. Ana had more time.',
+      },
+    ],
+  },
+  {
     id: 'taxes',
     title: 'Taxes: the basics you need',
-    part: 'Going deeper',
-    minutes: 9,
+    part: 'Level 2: Understand it',
     short: [
       'Only the dollars above each bracket line get taxed at the higher rate.',
       'Holding an investment more than one year gets a lower tax rate when you sell.',
@@ -271,8 +298,7 @@ const META = [
   {
     id: 'retirement',
     title: 'When the paychecks stop',
-    part: 'Going deeper',
-    minutes: 14,
+    part: 'Level 2: Understand it',
     short: [
       'In retirement you sell instead of buy. That changes the risks.',
       'A crash early in retirement is the biggest danger. Cash and bonds protect you from it.',
@@ -296,8 +322,7 @@ const META = [
   {
     id: 'protect',
     title: 'Protect the plan',
-    part: 'Going deeper',
-    minutes: 7,
+    part: 'Level 2: Understand it',
     short: [
       'Insurance protects you from the few events that could wreck everything.',
       'Name a beneficiary on every account. It overrides your will.',
@@ -313,29 +338,9 @@ const META = [
     ],
   },
   {
-    id: 'do-it',
-    title: 'Do it: step-by-step',
-    part: 'Doing it',
-    minutes: 10,
-    short: [
-      'Reading changes nothing. Setting up the accounts does.',
-      'Most of the setup takes one afternoon.',
-      'After that, the plan runs on about one hour a year.',
-    ],
-    quiz: [
-      {
-        q: 'You moved money into your new Roth IRA. Are you invested?',
-        options: ['Yes, automatically', 'Not until you buy funds with that cash'],
-        answer: 1,
-        why: 'This trips up many beginners. Money in an account can sit as cash for years unless you buy something.',
-      },
-    ],
-  },
-  {
     id: 'not-enough',
     title: 'When this site isn\'t enough',
-    part: 'Doing it',
-    minutes: 5,
+    part: 'Level 2: Understand it',
     short: [
       'This plan fits most US workers with a regular paycheck.',
       'Some situations need more: self-employment, high incomes, stock pay, pensions, big life events.',
@@ -351,10 +356,33 @@ const META = [
     ],
   },
   {
+    id: 'dry-powder',
+    title: 'Dry powder: buying more when markets fall',
+    part: 'Level 3: Get more involved',
+    short: [
+      'Optional. For people who want to do a bit more than buy every payday.',
+      'Check your mix every two weeks and rebalance only when a slice breaks its band.',
+      'Keep a small cash reserve, capped at 5%, and spend it in steps when stocks fall 15%, 25%, and 35%.',
+    ],
+    quiz: [
+      {
+        q: 'What decides when you spend your dry powder?',
+        options: ['Whether stocks look cheap to you', 'How far the stock market has fallen from its high', 'A gut feeling that the bottom is in'],
+        answer: 1,
+        why: 'The drop from the high is a fact anyone can look up. No guessing about value is needed.',
+      },
+      {
+        q: 'Why is the reserve capped at about 5%?',
+        options: ['Cash waiting for a dip usually earns less than investing it, so the cost must stay small', 'Brokerages do not allow more'],
+        answer: 0,
+        why: 'Markets rise in most years. A small cap keeps the cost of waiting low.',
+      },
+    ],
+  },
+  {
     id: 'explore',
     title: 'The explore slice (optional)',
-    part: 'Doing it',
-    minutes: 4,
+    part: 'Level 3: Get more involved',
     short: [
       'Want to pick stocks or trade? Keep it to 10% of your money at most.',
       'The core plan stays untouched, no matter what happens to the slice.',
@@ -371,11 +399,18 @@ const META = [
   },
 ]
 
-export const CHAPTERS = META.map((m, i) => ({
-  ...m,
-  n: i + 1,
-  body: bodies[`./chapters/${m.id}.md`] || '',
-}))
+export const CHAPTERS = META.map((m, i) => {
+  const body = bodies[`./chapters/${m.id}.md`] || ''
+  const { minutes, extra } = readingTime(body)
+  return { ...m, n: i + 1, body, minutes, extra }
+})
+
+// The three levels. Level 1 is a complete plan on its own.
+export const PART_INFO = {
+  'Level 1: Set it up': 'Everything you need to get invested and keep it running. This level alone is a complete plan.',
+  'Level 2: Understand it': 'Why the plan works, how to handle crashes and taxes, and how retirement changes things. Read it once your money is working.',
+  'Level 3: Get more involved': 'Optional. For people who enjoy markets and want to do more. Skip it and you lose nothing.',
+}
 
 export const PARTS = [...new Set(CHAPTERS.map((c) => c.part))]
 
@@ -384,25 +419,38 @@ export function chapterById(id) {
 }
 
 // Suggested reading paths from the front door.
-export const PATHS = {
+// "now" gets you set up. "later" explains why it works, once your money is in.
+const RAW_PATHS = {
   starting: {
     title: 'Starting out',
     blurb: 'New to this, or not investing yet.',
-    chapters: ['start-here', 'why-cash-loses-value', 'compounding', 'know-your-numbers', 'safety-first', 'order-of-money', 'asset-jobs', 'your-mix', 'buying', 'crashes', 'do-it'],
+    now: ['start-here', 'know-your-numbers', 'safety-first', 'order-of-money', 'your-mix', 'buying', 'do-it'],
+    later: ['crashes', 'rebalancing', 'one-portfolio', 'why-cash-loses-value', 'compounding', 'asset-jobs', 'taxes', 'protect'],
   },
   building: {
     title: 'Building',
     blurb: 'Working and saving, retirement is far off.',
-    chapters: ['start-here', 'order-of-money', 'asset-jobs', 'your-mix', 'buying', 'rebalancing', 'crashes', 'taxes', 'protect', 'do-it'],
+    now: ['start-here', 'order-of-money', 'your-mix', 'buying', 'one-portfolio', 'rebalancing', 'do-it'],
+    later: ['crashes', 'asset-jobs', 'taxes', 'protect', 'dry-powder', 'explore'],
   },
   close: {
     title: 'Close to retirement',
     blurb: 'About 10 years or less to go.',
-    chapters: ['start-here', 'asset-jobs', 'your-mix', 'retirement', 'rebalancing', 'crashes', 'taxes', 'protect', 'not-enough'],
+    now: ['start-here', 'your-mix', 'retirement', 'one-portfolio', 'rebalancing'],
+    later: ['crashes', 'asset-jobs', 'taxes', 'protect', 'not-enough'],
   },
   retired: {
     title: 'Retired',
     blurb: 'Living off savings, or helping someone who is.',
-    chapters: ['start-here', 'retirement', 'asset-jobs', 'your-mix', 'rebalancing', 'crashes', 'taxes', 'protect', 'not-enough'],
+    now: ['start-here', 'retirement', 'your-mix', 'one-portfolio', 'rebalancing'],
+    later: ['crashes', 'asset-jobs', 'taxes', 'protect', 'not-enough'],
   },
+}
+
+export const PATHS = Object.fromEntries(
+  Object.entries(RAW_PATHS).map(([k, p]) => [k, { ...p, chapters: [...p.now, ...p.later] }]),
+)
+
+export function minutesFor(ids) {
+  return ids.reduce((t, id) => t + (chapterById(id)?.minutes || 0), 0)
 }

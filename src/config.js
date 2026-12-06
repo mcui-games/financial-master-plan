@@ -69,3 +69,17 @@ export const CRASHES = [
     note: 'A rare year when stocks and bonds fell together. Gold held steady.',
   },
 ]
+
+// The optional dry powder level (Level 3, "Dry powder" chapter).
+export const DRY_POWDER = {
+  capPct: 5, // the reserve tops out at 5% of everything you have invested
+  fundSharePct: 15, // share of IRA or brokerage deposits sent to the reserve until it is full
+  // How far US stocks are below their all-time high, and how much of the full reserve to have spent by then.
+  ladder: [
+    { drop: 15, spent: 1 / 3 },
+    { drop: 25, spent: 2 / 3 },
+    { drop: 35, spent: 1 },
+  ],
+  bandPct: 20, // a slice is off target when it moves 20% of its own size (46% becomes 36.8% to 55.2%)
+  smallSlice: 5, // slices this size or smaller use the Level 1 rule instead: half their target
+}

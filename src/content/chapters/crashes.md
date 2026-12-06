@@ -29,6 +29,8 @@ Write this down somewhere you will see it:
 3. **Rebalance if a slice is far off.** After a big drop, stocks may be well below target. Moving some bonds or gold into stocks is the plan working. It feels scary. It is the "buy low" part.
 4. **Look less.** Checking your balance daily changes nothing except your stress. Once a month is plenty.
 
+Want a plan for buying extra during crashes? That is the optional "Dry powder" chapter in Level 3.
+
 ## What not to do
 
 - **Don't sell everything** to "wait it out." You have to be right twice: when to get out and when to get back in. Almost no one is.

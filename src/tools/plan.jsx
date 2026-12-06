@@ -1,12 +1,12 @@
 // Tools that read and write the shared plan.
 import { useMemo } from 'react'
-import { ASSETS, ASSET_ORDER, CRASHES, LIMITS, LIMITS_YEAR } from '../config.js'
+import { ASSETS, ASSET_ORDER, CRASHES, DRY_POWDER, LIMITS, LIMITS_YEAR, REAL_RETURN } from '../config.js'
 import { LineChart } from '../components/LineChart.jsx'
 import { Callout, Donut, MixBar, MixLegend, Money, Segmented, Slider, Stat, Toggle } from '../components/ui.jsx'
 import { pct, signedPct, usd, usdShort } from '../lib/format.js'
 import {
-  NEXT_DOLLAR_STEPS, STAGES, blendedReturn, bucketsOf, crashLoss, currentStep, mixFor, project,
-  rebalancePlan, splitAmount, splitNewMoney, stageFor,
+  NEXT_DOLLAR_STEPS, STAGES, bandFor, blendedReturn, bucketsOf, crashLoss, currentStep, dropFromHigh, dryPowderPlan, mixFor,
+  project, rebalancePlan, reserveCost, reserveTarget, splitAmount, splitNewMoney, stageFor,
 } from '../lib/model.js'
 import { usePlan } from '../lib/store.jsx'
 import { href } from '../lib/router.js'
@@ -455,3 +455,145 @@ function Buckets({ balance, need, mix }) {
   )
 }
 
+
+// ---------- Bands (Level 3) ----------
+
+export function BandsTool() {
+  const { state } = usePlan()
+  const { mix } = usePlanMix()
+  const total = ASSET_ORDER.reduce((t, k) => t + (state.balances[k] || 0), 0)
+  const keys = ASSET_ORDER.filter((k) => mix[k] > 0)
+  return (
+    <div>
+      <p className="small">
+        Your bands, based on your mix. Every two weeks, compare each slice to its band. Act only on a slice that is outside it.
+      </p>
+      <div className="table-wrap">
+        <table className="table">
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th className="num">Target</th>
+              <th className="num">Band</th>
+              {total > 0 && <th className="num">Now</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {keys.map((k) => {
+              const [lo, hi] = bandFor(mix[k])
+              const now = total > 0 ? ((state.balances[k] || 0) / total) * 100 : null
+              const out = now !== null && (now < lo || now > hi)
+              return (
+                <tr key={k} className={out ? 'flag' : ''}>
+                  <td>
+                    <span className="swatch" style={{ background: ASSETS[k].color }} aria-hidden="true"></span>
+                    {ASSETS[k].short}
+                  </td>
+                  <td className="num">{pct(mix[k])}</td>
+                  <td className="num nowrap">
+                    {pct(lo, 1)} to {pct(hi, 1)}
+                  </td>
+                  {total > 0 && (
+                    <td className="num">
+                      {pct(now, 1)}
+                      {out && <span className="sr-only"> (outside the band)</span>}
+                    </td>
+                  )}
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="muted small">
+        {total > 0
+          ? 'Uses the balances you entered in the rebalance calculator. Rows outside their band are highlighted. Use the rebalance calculator to see the trades.'
+          : 'Enter your balances in the rebalance calculator ("Rebalancing" chapter or Tools page) to see where you are now.'}{' '}
+        Bands are {DRY_POWDER.bandPct}% of each target. Slices of {DRY_POWDER.smallSlice}% or less use half their target, like Bitcoin.
+      </p>
+    </div>
+  )
+}
+
+// ---------- Dry powder (Level 3) ----------
+
+export function DryPowderTool() {
+  const { state, update } = usePlan()
+  const dp = state.dryPowder
+  const invested = state.money.savings
+  const target = reserveTarget(invested)
+  const drop = dropFromHigh(dp.high, dp.price)
+  const plan = dryPowderPlan({ reserve: dp.reserve, spent: dp.spent, drop })
+  const cost = reserveCost(REAL_RETURN)
+  const hasPrices = dp.high > 0 && dp.price > 0
+  return (
+    <div>
+      <div className="tool-grid">
+        <div className="tool-inputs">
+          <Money label="Total invested (not counting the reserve)" value={invested} onChange={(v) => update('money.savings', v)} />
+          <Money
+            label="Cash in your reserve now"
+            value={dp.reserve}
+            onChange={(v) => update('dryPowder.reserve', v)}
+            hint={`Full size: ${usd(target)}, which is ${DRY_POWDER.capPct}% of what you have invested.`}
+          />
+          <Money
+            label="Already spent during this drop"
+            value={dp.spent}
+            onChange={(v) => update('dryPowder.spent', v)}
+            hint="Reset to 0 once stocks reach a new high."
+          />
+          <Money label="VTI's all-time high price" value={dp.high} onChange={(v) => update('dryPowder.high', v)} />
+          <Money label="VTI's price today" value={dp.price} onChange={(v) => update('dryPowder.price', v)} />
+        </div>
+        <div className="tool-output">
+          <Stat
+            label="US stocks are below their high by"
+            value={hasPrices ? pct(drop, 1) : '–'}
+            sub={hasPrices ? undefined : 'Enter both prices to see the drop.'}
+          />
+          {hasPrices && plan.now >= 1 ? (
+            <Callout tone="warn" title={`Spend ${usd(plan.now)} of your reserve now`}>
+              Step {plan.step} of {DRY_POWDER.ladder.length} is reached. Buy US and international stocks in your usual 70/30 split.
+              {plan.nextStep ? ` The next step is at a ${plan.nextStep.drop}% drop.` : ' That is the last step. The reserve is now fully spent.'}
+            </Callout>
+          ) : hasPrices && plan.step > 0 ? (
+            <Callout tone="good" title="You are on plan">
+              You have already spent what step {plan.step} calls for.
+              {plan.nextStep ? ` The next step is at a ${plan.nextStep.drop}% drop.` : ' The reserve is fully spent. Rebuild it after stocks reach a new high.'}
+            </Callout>
+          ) : hasPrices ? (
+            <Callout tone="info" title="No step reached. Do nothing new.">
+              Keep your payday buying going. The first step is at a {DRY_POWDER.ladder[0].drop}% drop.
+              {dp.reserve + 1 < target && ` Until the reserve reaches ${usd(target)}, send about ${DRY_POWDER.fundSharePct}% of your IRA or brokerage deposits to it.`}
+            </Callout>
+          ) : null}
+          <div className="table-wrap">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Drop from high</th>
+                  <th className="num">Spent by then</th>
+                  <th className="num">Dollars</th>
+                </tr>
+              </thead>
+              <tbody>
+                {DRY_POWDER.ladder.map((s, i) => (
+                  <tr key={s.drop} className={hasPrices && plan.step === i + 1 ? 'flag' : ''}>
+                    <td>{s.drop}% or more</td>
+                    <td className="num">{s.spent === 1 ? 'All' : `${Math.round(s.spent * 3)} of 3 parts`}</td>
+                    <td className="num">{usd((plan.full || target) * s.spent)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="muted small">
+            The cost of waiting: a full reserve in cash instead of stocks gives up roughly {pct(cost, 1)} of your portfolio's growth a year, using
+            this site's cautious return guesses.
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}

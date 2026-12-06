@@ -4,7 +4,10 @@ import { GLOSSARY, slug } from './glossary.js'
 import { LIMITS } from '../config.js'
 import { NEXT_DOLLAR_STEPS } from '../lib/model.js'
 
-const TOOL_IDS = ['next-dollar', 'mix', 'paycheck', 'rebalance', 'retirement', 'crash', 'savings-rate', 'emergency', 'inflation', 'compound', 'fees']
+import { TOOLS } from '../tools/index.js'
+import { splitDeeper } from '../lib/text.js'
+
+const TOOL_IDS = TOOLS.map((t) => t.id)
 const ids = new Set(CHAPTERS.map((c) => c.id))
 
 describe('chapters', () => {
@@ -29,6 +32,19 @@ describe('chapters', () => {
       for (const m of c.body.matchAll(/\{\{limit:([a-zA-Z0-9]+)\}\}/g)) expect(LIMITS[m[1]], `${c.id}: ${m[1]}`).toBeTruthy()
       expect(c.body).not.toMatch(/\{\{(?!tool:|limit:|year\}\})/)
     }
+  })
+  it('go deeper blocks open and close cleanly', () => {
+    for (const c of CHAPTERS) {
+      for (const s of splitDeeper(c.body)) {
+        if (s.type === 'deeper') expect(s.title.length, c.id).toBeGreaterThan(3)
+        expect(s.body, `${c.id}: stray ::: marker`).not.toMatch(/^:::/m)
+      }
+    }
+  })
+  it('every chapter has a reading time, and Level 1 stays short', () => {
+    for (const c of CHAPTERS) expect(c.minutes, c.id).toBeGreaterThan(0)
+    const level1 = CHAPTERS.filter((c) => c.part.startsWith('Level 1')).reduce((t, c) => t + c.minutes, 0)
+    expect(level1).toBeLessThanOrEqual(80)
   })
   it('paths and next-dollar steps point at real chapters', () => {
     for (const p of Object.values(PATHS)) for (const id of p.chapters) expect(ids.has(id), id).toBe(true)

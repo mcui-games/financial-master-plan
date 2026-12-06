@@ -14,11 +14,11 @@ Invest a set amount on a set schedule. Every payday is easiest. This is called [
 
 The real power is not the math. It is that **the decision is already made.** No checking the news. No waiting for the right moment.
 
-## Got a big lump sum?
-
+:::deeper Got a big lump sum?
 A bonus, an inheritance, or a rollover? Research shows that investing it all at once usually comes out ahead, because markets rise more often than they fall.
 
 But if putting it all in at once would keep you up at night, spread it over 3 to 6 months. Slightly lower expected return, much better sleep. Either is fine. Just pick one and set it on a schedule.
+:::
 
 ## Set it and forget it
 
@@ -44,34 +44,22 @@ Each building block is one low-cost [[ETF|etf]]. Here are common choices. The [[
 
 These are examples, not endorsements. Any fund that tracks the same thing at a low cost works. Mixing brands is fine.
 
-## Fees matter more than you think
+Using the classic mix? You only need the first two rows and bonds.
 
-Every fund charges a yearly fee called the [[expense ratio]]. It is taken out quietly, so you never see a bill.
+## Keep fees low
 
-- The funds above mostly charge 0.03% to 0.25% a year. That is $3 to $25 per $10,000.
-- Some funds and advisors charge 1% or more. That is $100 or more per $10,000, every year.
+Every fund charges a yearly fee called the [[expense ratio]]. It comes out quietly, so you never see a bill. **Look for funds under about 0.25% a year.** For plain stock and bond index funds, under 0.10% is easy to find. Every fund in the table above qualifies.
+
+:::deeper Why a 1% fee is a big deal
+The funds above mostly charge 0.03% to 0.25% a year. That is $3 to $25 per $10,000. Some funds and advisors charge 1% or more. That is $100 or more per $10,000, every year.
 
 The difference compounds. Over 30 years, a 1% yearly fee can take about a quarter of your final balance. Same investments, less money for you.
 
-**Rule of thumb:** look for funds under about 0.25%. For plain stock and bond index funds, under 0.10% is easy to find.
-
 {{tool:fees}}
-
-## Inside a 401(k)
-
-Your 401(k) has a fixed menu. You may not see these exact funds. Look for the closest match:
-
-- "S&P 500 Index" or "Total Stock Market Index" for US stocks
-- "International Index" or "Total International" for international stocks
-- "Bond Index" or "Aggregate Bond" for bonds
-- "Stable Value" or "Money Market" for cash
-
-Most 401(k)s have no gold, REITs, or Bitcoin. That is fine. **Treat all your accounts as one big portfolio.** Hold stocks and bonds in the 401(k), and put gold, REITs, and Bitcoin in your IRA to make up the total mix.
-
-If the menu is short on good index funds, a low-cost target-date fund is a solid fallback.
+:::
 
 ## Split your paycheck
 
-Put in what you invest each payday. The tool splits it across your mix.
+Put in what you invest each payday. The tool splits it across your mix. Have a 401(k) and an IRA? The next chapter shows how to split the mix across them.
 
 {{tool:paycheck}}

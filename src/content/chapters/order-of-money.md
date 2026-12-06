@@ -27,7 +27,9 @@ A simple rule of thumb:
 - **High income now:** traditional often wins. You save tax at your top rate today.
 - **Not sure:** splitting between both is a perfectly good answer.
 
-Note: you can't put money into a Roth IRA directly if your income is too high. In {{year}}, the limit starts phasing in at $153,000 for single filers and $242,000 for married couples filing together. See the chapter "When this site isn't enough" if that is you.
+:::deeper High income? The Roth IRA limit
+You can't put money into a Roth IRA directly if your income is too high. In {{year}}, the limit starts phasing in at $153,000 for single filers and $242,000 for married couples filing together. Roth 401(k)s have no income limit. See "When this site isn't enough" if this is you.
+:::
 
 ## The order to fill them
 
@@ -47,9 +49,9 @@ Check off what you have done. The tool shows your next step.
 
 {{tool:next-dollar}}
 
-## Good to know
-
+:::deeper Good to know: early withdrawals, vesting, and an HSA trick
 - **Retirement accounts lock money up, mostly.** Taking money out of a 401(k) or traditional IRA before age 59½ usually costs a 10% penalty plus tax. There are exceptions. A Roth IRA is more flexible: you can always take out what you **put in** (not the growth) with no tax or penalty.
 - **Matches can have strings.** Some employers make you stay a few years before the match is fully yours. That is called [[vesting]].
 - **HSA trick.** If you can afford it, pay medical bills from your regular cash and let the HSA keep growing. Save your receipts. You can pay yourself back years later, tax-free.
 - **Accounts are boxes, not investments.** Opening an account does not invest your money. You still have to buy funds inside it. More on that in "Buying."
+:::

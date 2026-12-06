@@ -60,12 +60,13 @@ Most US workers get Social Security. It is a monthly check for life, adjusted fo
 
 Waiting often makes sense if you are healthy and can live on savings for a few years. Get your personal estimate at **ssa.gov** by creating a free "my Social Security" account.
 
-## Other things to know
+:::deeper Other things to know: RMDs, Roth conversions, health insurance
 
 - **Required withdrawals.** Starting in your 70s (age 73 or 75, depending on your birth year), you must take a minimum amount out of traditional 401(k)s and IRAs each year. These are called [[RMDs|rmd]]. Roth IRAs don't have them for the original owner.
 - **The Roth conversion window.** The years between retiring and starting Social Security can be low-income years. Some people move money from traditional to Roth accounts then, paying tax at a low rate. This can be worth a lot. It is a good topic for a tax professional.
 - **Health insurance before 65.** If you retire before Medicare, plan for health insurance costs. They can be large.
 - **Inflation keeps going.** Plan to spend from savings for 30 years or more. That is why the retired mix still holds stocks and gold, not just bonds and cash.
+:::
 
 ## Helping a parent who is retired
 

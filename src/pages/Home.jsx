@@ -1,4 +1,4 @@
-import { CHAPTERS, PATHS, chapterById } from '../content/chapters.js'
+import { CHAPTERS, PATHS, chapterById, minutesFor } from '../content/chapters.js'
 import { Donut } from '../components/ui.jsx'
 import { mixFor } from '../lib/model.js'
 import { href } from '../lib/router.js'
@@ -69,7 +69,7 @@ export function Home() {
 
       <section className="wrap section" id="where">
         <h2>Where are you right now?</h2>
-        <p className="muted">Pick one. You'll get a reading path made for your stage. Every chapter stays open to you.</p>
+        <p className="muted">Pick one. You'll get a short path to get set up first, and a list to read once your money is working. Every chapter stays open to you.</p>
         <div className="path-cards">
           {Object.entries(PATHS).map(([key, p]) => (
             <button key={key} type="button" className={`path-card ${state.path === key ? 'on' : ''}`} onClick={() => choose(key)} aria-pressed={state.path === key}>
@@ -87,23 +87,31 @@ export function Home() {
                 {path.chapters.some((id) => state.read[id]) ? 'Continue reading' : 'Start reading'}
               </a>
             </div>
-            <ol className="path-list">
-              {path.chapters.map((id) => {
-                const c = chapterById(id)
-                return (
-                  <li key={id} className={state.read[id] ? 'read' : ''}>
-                    <a href={href(`learn/${id}`)}>
-                      <span className="path-n">{c.n}</span>
-                      <span>
-                        <strong>{c.title}</strong>
-                        <span className="muted small block">{c.short[0]}</span>
-                      </span>
-                      <span className="muted small nowrap">{state.read[id] ? 'Read ✓' : `${c.minutes} min`}</span>
-                    </a>
-                  </li>
-                )
-              })}
-            </ol>
+            {[
+              { ids: path.now, start: 0, label: `Read now: get set up (about ${Math.round(minutesFor(path.now) / 5) * 5} min)` },
+              { ids: path.later, start: path.now.length, label: 'Read later: once your money is working' },
+            ].map((group) => (
+              <div key={group.label}>
+                <h4 className="path-group">{group.label}</h4>
+                <ol className="path-list">
+                  {group.ids.map((id, j) => {
+                    const c = chapterById(id)
+                    return (
+                      <li key={id} className={state.read[id] ? 'read' : ''}>
+                        <a href={href(`learn/${id}`)}>
+                          <span className="path-n">{group.start + j + 1}</span>
+                          <span>
+                            <strong>{c.title}</strong>
+                            <span className="muted small block">{c.short[0]}</span>
+                          </span>
+                          <span className="muted small nowrap">{state.read[id] ? 'Read ✓' : `${c.minutes} min`}</span>
+                        </a>
+                      </li>
+                    )
+                  })}
+                </ol>
+              </div>
+            ))}
           </div>
         )}
       </section>
@@ -112,7 +120,7 @@ export function Home() {
         <div className="three">
           <a className="feature" href={href('learn')}>
             <h3>Learn</h3>
-            <p>{CHAPTERS.length} short chapters. Each starts with the short version and ends with a quick check.</p>
+            <p>{CHAPTERS.length} short chapters in three levels. Level 1 is a complete plan. The rest is there when you want it.</p>
           </a>
           <a className="feature" href={href('tools')}>
             <h3>Tools</h3>
